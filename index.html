@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChikaGaro – Kunst & Bilder</title>
+  <meta name="description" content="Kunst und Bilder von ChikaGaro">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo">ChikaGaro</a>
+      <nav><ul class="nav"><li><a href="index.html" class="active">Start</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="ueber-mich.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Willkommen bei ChikaGaro</h1>
+      <p class="lead">Hier steht ein kurzer Satz über deine Kunst – was dich antreibt und was Besucher hier erwartet.</p>
+    </section>
+
+    <h2>Ausgewählte Arbeiten</h2>
+    <div class="gallery" data-gallery data-limit="3"></div>
+    <a href="galerie.html" class="button">Zur ganzen Galerie</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>&copy; <span id="jahr"></span> ChikaGaro</span>
+      <span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+    </div>
+  </footer>
+  <script>document.getElementById("jahr").textContent = new Date().getFullYear();</script>
+  <script src="js/bilder.js"></script>
+  <script src="js/galerie.js"></script>
+</body>
+</html>

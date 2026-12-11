@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impressum – ChikaGaro</title>
+  <meta name="description" content="Kunst und Bilder von ChikaGaro">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo">ChikaGaro</a>
+      <nav><ul class="nav"><li><a href="index.html">Start</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="ueber-mich.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Impressum</h1>
+    <p><strong>Angaben gemäß § 5 DDG</strong></p>
+    <p>[Vorname Nachname]<br>[Straße Hausnummer]<br>[PLZ Ort]</p>
+    <h2>Kontakt</h2>
+    <p>E-Mail: [deine E-Mail-Adresse]</p>
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>[Vorname Nachname, Anschrift wie oben]</p>
+    <p><em>Platzhalter – bitte mit deinen echten Angaben ersetzen.</em></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>&copy; <span id="jahr"></span> ChikaGaro</span>
+      <span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+    </div>
+  </footer>
+  <script>document.getElementById("jahr").textContent = new Date().getFullYear();</script>
+</body>
+</html>
