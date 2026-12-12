@@ -8,8 +8,8 @@
 
 const BILDER = [
   { nr:  1, datei: "werk-01.jpg", titel: "8 Minuten" },
-  { nr:  2, datei: "werk-02.jpg", titel: "Ohne Titel" },
-  { nr:  3, datei: "werk-03.jpg", titel: "Ohne Titel" },
+  { nr:  2, datei: "werk-02.jpg", titel: "Wand" },
+  { nr:  3, datei: "werk-03.jpg", titel: "Backbone" },
   { nr:  4, datei: "werk-04.jpg", titel: "Ohne Titel" },
   { nr:  5, datei: "werk-05.jpg", titel: "Ohne Titel" },
   { nr:  6, datei: "werk-06.jpg", titel: "Ohne Titel" },
