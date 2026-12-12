@@ -9,7 +9,7 @@
   liste.forEach((bild, i) => {
     const fig = document.createElement("figure");
     const img = document.createElement("img");
-    img.src = "bilder/" + bild.datei;
+    img.src = "bilder/klein/" + bild.datei;
     img.alt = bild.titel;
     img.loading = "lazy";
     const cap = document.createElement("figcaption");

@@ -142,3 +142,15 @@ p { margin-bottom: 1rem; max-width: 65ch; }
   main { padding: 2rem 1.25rem; }
   h1 { font-size: 1.6rem; }
 }
+
+/* Startseite */
+.hero-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 1.5rem; }
+.rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+.rooms img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.gallery img { object-fit: cover; }
+
+/* Über mich */
+.about { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: 3rem; align-items: start; }
+.about-img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 1.5rem; } }
+.gallery img { aspect-ratio: 4 / 5; object-fit: contain; background: #f4f4f2; padding: 6%; }

@@ -1,16 +1,30 @@
 // ============================================================
 //  HIER TRÄGST DU DEINE BILDER EIN
-//  1. Bild in den Ordner "bilder/" hochladen
-//  2. Unten eine Zeile ergänzen: datei = Dateiname, titel = Bildunterschrift
-//  Die Reihenfolge hier = Reihenfolge in der Galerie.
-//  Die ersten 3 Bilder erscheinen auch auf der Startseite.
+//  datei = Dateiname im Ordner bilder/ (kleine Vorschau liegt in bilder/klein/)
+//  titel = Bildunterschrift – einfach "Ohne Titel" durch deinen Titel ersetzen
+//  Reihenfolge hier = Reihenfolge in der Galerie, die ersten 6 auf der Startseite.
 // ============================================================
 
 const BILDER = [
-  { datei: "platzhalter-1.svg", titel: "Titel des Bildes 1" },
-  { datei: "platzhalter-2.svg", titel: "Titel des Bildes 2" },
-  { datei: "platzhalter-3.svg", titel: "Titel des Bildes 3" },
-  { datei: "platzhalter-4.svg", titel: "Titel des Bildes 4" },
-  { datei: "platzhalter-5.svg", titel: "Titel des Bildes 5" },
-  { datei: "platzhalter-6.svg", titel: "Titel des Bildes 6" },
+  { datei: "werk-01.jpg", titel: "Ohne Titel" },
+  { datei: "werk-02.jpg", titel: "Ohne Titel" },
+  { datei: "werk-03.jpg", titel: "Ohne Titel" },
+  { datei: "werk-04.jpg", titel: "Ohne Titel" },
+  { datei: "werk-05.jpg", titel: "Ohne Titel" },
+  { datei: "werk-06.jpg", titel: "Ohne Titel" },
+  { datei: "werk-07.jpg", titel: "Ohne Titel" },
+  { datei: "werk-08.jpg", titel: "Ohne Titel" },
+  { datei: "werk-09.jpg", titel: "Ohne Titel" },
+  { datei: "werk-10.jpg", titel: "Ohne Titel" },
+  { datei: "werk-11.jpg", titel: "Ohne Titel" },
+  { datei: "werk-12.jpg", titel: "Ohne Titel" },
+  { datei: "werk-13.jpg", titel: "Ohne Titel" },
+  { datei: "werk-14.jpg", titel: "Ohne Titel" },
+  { datei: "werk-15.jpg", titel: "Ohne Titel" },
+  { datei: "werk-16.jpg", titel: "Ohne Titel" },
+  { datei: "werk-17.jpg", titel: "Ohne Titel" },
+  { datei: "werk-18.jpg", titel: "Ohne Titel" },
+  { datei: "werk-19.jpg", titel: "Ohne Titel" },
+  { datei: "werk-20.jpg", titel: "Ohne Titel" },
+  { datei: "werk-21.jpg", titel: "Ohne Titel" },
 ];
