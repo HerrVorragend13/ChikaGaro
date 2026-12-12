@@ -149,42 +149,24 @@ p { margin-bottom: 1.1rem; max-width: 62ch; }
 .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
 .rooms img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 
-/* Galerie */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 2.5rem 1.8rem;
+/* Galerie: alle Werke groß untereinander */
+.gallery { display: flex; flex-direction: column; align-items: center; gap: 6rem; margin-top: 1rem; }
+.work { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.work img {
+  max-width: min(100%, 900px);
+  max-height: 85vh;
+  width: auto; height: auto;
+  box-shadow: 0 18px 40px rgba(30, 28, 25, 0.12), 0 2px 6px rgba(30, 28, 25, 0.06);
 }
-.gallery figure { cursor: pointer; }
-.gallery img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: contain;
-  background: var(--paper);
-  padding: 9%;
-  transition: transform .4s ease, box-shadow .4s ease;
+.work figcaption {
+  margin-top: 1.6rem;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  display: flex; align-items: center; gap: 0.9rem;
 }
-.gallery figure:hover img { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(30,28,25,.08); }
-.gallery figcaption { font-size: 0.8rem; letter-spacing: 0.1em; color: var(--muted); margin-top: 0.7rem; }
-
-/* Vollbildansicht */
-.lightbox {
-  position: fixed; inset: 0;
-  background: rgba(24, 22, 20, 0.96);
-  display: none; align-items: center; justify-content: center; flex-direction: column;
-  z-index: 100; padding: 2rem;
-}
-.lightbox.open { display: flex; }
-.lightbox img { max-height: 82vh; max-width: 88vw; object-fit: contain; }
-.lightbox .caption { color: #cfc8bd; margin-top: 1.2rem; font-size: 0.85rem; letter-spacing: 0.12em; text-align: center; }
-.lightbox button {
-  position: absolute; background: none; border: none; color: #f7f4ee;
-  font-size: 2rem; cursor: pointer; padding: 0.5rem 1rem; opacity: .75;
-}
-.lightbox button:hover { opacity: 1; }
-.lightbox .close { top: 1rem; right: 1rem; }
-.lightbox .prev { left: 1rem; top: 50%; transform: translateY(-50%); }
-.lightbox .next { right: 1rem; top: 50%; transform: translateY(-50%); }
+.work figcaption::before { content: ""; width: 1.6rem; height: 1px; background: var(--accent); }
 
 /* Über mich */
 .about { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 4rem; align-items: start; }
@@ -218,4 +200,6 @@ p { margin-bottom: 1.1rem; max-width: 62ch; }
   .about { grid-template-columns: 1fr; gap: 2rem; }
   .about-img { position: static; }
   .section { margin-top: 4rem; }
+  .gallery { gap: 4rem; }
+  .work img { max-height: none; width: 100%; }
 }
