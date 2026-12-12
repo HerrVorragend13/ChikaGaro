@@ -4,26 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Galerie – ChikaGaro</title>
-  <meta name="description" content="Kunst und Bilder von ChikaGaro">
+  <meta name="description" content="ChikaGaro 地下画廊 – Acrylmalerei von Christoph">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/kanji-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="inner">
-      <a href="index.html" class="logo">ChikaGaro</a>
+      <a href="index.html" class="logo"><span class="hanko" aria-hidden="true"><span>地</span><span>下</span><span>画</span><span>廊</span></span>ChikaGaro</a>
       <nav><ul class="nav"><li><a href="index.html">Start</a></li><li><a href="galerie.html" class="active">Galerie</a></li><li><a href="ueber-mich.html">Über mich</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
     </div>
   </header>
 
   <main>
-    <h1>Galerie</h1>
+    <div class="label"><span class="jp">作品</span><h1>Galerie</h1></div>
     <p class="lead">Ein Klick auf ein Bild öffnet die Vollansicht. Mit den Pfeiltasten blätterst du weiter.</p>
-    <div class="gallery" data-gallery></div>
+    <div class="gallery" data-gallery style="margin-top:2.5rem"></div>
   </main>
 
   <footer class="site-footer">
     <div class="inner">
-      <span>&copy; <span id="jahr"></span> ChikaGaro</span>
+      <span class="brand"><span class="hanko" aria-hidden="true"><span>地</span><span>下</span><span>画</span><span>廊</span></span><span>&copy; <span id="jahr"></span> ChikaGaro · 地下画廊</span></span>
       <span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
     </div>
   </footer>

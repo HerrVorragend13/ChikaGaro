@@ -1,20 +1,32 @@
-/* ChikaGaro – Grundlayout (Design folgt später) */
+/* ChikaGaro 地下画廊 – ruhig, klar, mit leichten japanischen Akzenten */
+
+@font-face { font-family: "Shippori Mincho"; src: url("../fonts/shippori-mincho-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Shippori Mincho"; src: url("../fonts/shippori-mincho-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Zen Kaku Gothic New"; src: url("../fonts/zen-kaku-gothic-new-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Zen Kaku Gothic New"; src: url("../fonts/zen-kaku-gothic-new-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Kanji"; src: url("../fonts/kanji-subset.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
 :root {
-  --bg: #ffffff;
-  --text: #1a1a1a;
-  --muted: #6b6b6b;
-  --line: #e5e5e5;
-  --max: 1200px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bg: #f7f4ee;        /* Washi-Papier */
+  --paper: #efebe3;
+  --text: #1e1c19;      /* Sumi-Tusche */
+  --muted: #7a736b;
+  --line: #ddd6ca;
+  --accent: #b5402e;    /* Shu – Zinnoberrot der Stempel */
+  --max: 1180px;
+  --serif: "Shippori Mincho", "Kanji", Georgia, serif;
+  --sans: "Zen Kaku Gothic New", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --kanji: "Kanji", "Hiragino Mincho ProN", "Yu Mincho", serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: var(--font);
+  font-family: var(--sans);
   color: var(--text);
   background: var(--bg);
-  line-height: 1.6;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -22,15 +34,33 @@ body {
 
 a { color: inherit; }
 img { max-width: 100%; display: block; }
+.jp { font-family: var(--kanji); }
+
+/* Stempel (Hanko): 地下 / 画廊, traditionell von rechts oben nach unten gelesen */
+.hanko {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-auto-flow: column;
+  direction: rtl;
+  width: 2.3rem; height: 2.3rem;
+  background: var(--accent);
+  color: #fbf6ee;
+  font-family: var(--kanji);
+  font-size: 0.82rem;
+  line-height: 1;
+  border-radius: 3px;
+  place-items: center;
+  padding: 0.18rem;
+  flex-shrink: 0;
+}
 
 /* Kopfzeile */
-.site-header {
-  border-bottom: 1px solid var(--line);
-}
+.site-header { border-bottom: 1px solid var(--line); }
 .site-header .inner {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 1.25rem 1.5rem;
+  padding: 1.4rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -38,14 +68,22 @@ img { max-width: 100%; display: block; }
   flex-wrap: wrap;
 }
 .logo {
-  font-size: 1.4rem;
-  font-weight: 600;
+  display: flex; align-items: center; gap: 0.8rem;
   text-decoration: none;
-  letter-spacing: 0.02em;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
 }
-.nav { display: flex; gap: 1.5rem; list-style: none; }
-.nav a { text-decoration: none; color: var(--muted); }
-.nav a:hover, .nav a.active { color: var(--text); }
+.nav { display: flex; gap: 2rem; list-style: none; }
+.nav a {
+  text-decoration: none; color: var(--muted);
+  font-size: 0.88rem; letter-spacing: 0.14em;
+  padding-bottom: 0.3rem; border-bottom: 1px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.nav a:hover { color: var(--text); }
+.nav a.active { color: var(--text); border-bottom-color: var(--accent); }
 
 /* Inhalt */
 main {
@@ -53,104 +91,131 @@ main {
   width: 100%;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 3rem 1.5rem;
+  padding: 4rem 1.5rem 5rem;
 }
-h1 { font-size: 2rem; font-weight: 600; margin-bottom: 1rem; }
-h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 0.75rem; }
-p { margin-bottom: 1rem; max-width: 65ch; }
-.lead { font-size: 1.15rem; color: var(--muted); }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: 0.06em; }
+h1 { font-size: 2.2rem; line-height: 1.4; margin-bottom: 1.2rem; }
+h2 { font-size: 1.35rem; margin-bottom: 1rem; }
+p { margin-bottom: 1.1rem; max-width: 62ch; }
+.lead { font-size: 1.1rem; color: var(--muted); }
 
-.hero { margin-bottom: 3rem; }
+/* Abschnittsüberschrift mit kleinem Kanji */
+.section { margin-top: 5.5rem; }
+.label {
+  display: flex; align-items: baseline; gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.8rem;
+}
+.label .jp { color: var(--accent); font-size: 0.95rem; letter-spacing: 0.3em; }
+.label h1, .label h2 { margin: 0; }
+
+/* Startseite */
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: start; }
+.hero-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.vertical {
+  writing-mode: vertical-rl;
+  font-family: var(--kanji);
+  font-size: 1.6rem;
+  letter-spacing: 0.6em;
+  border-left: 1px solid var(--line);
+  padding-left: 1.2rem;
+}
+.vertical small { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.3em; color: var(--muted); margin-top: 1.5rem; }
+.intro { margin-top: 3rem; }
+
+.meaning {
+  display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: center;
+  background: var(--paper);
+  padding: 2.8rem;
+}
+.meaning .word { text-align: center; }
+.meaning .word .jp { font-size: 2.6rem; letter-spacing: 0.15em; display: block; line-height: 1.3; }
+.meaning .word span { font-size: 0.78rem; letter-spacing: 0.25em; color: var(--muted); }
+.meaning p:last-child { margin-bottom: 0; }
+
 .button {
   display: inline-block;
-  padding: 0.7rem 1.4rem;
+  padding: 0.75rem 1.8rem;
   border: 1px solid var(--text);
   text-decoration: none;
-  margin-top: 1.5rem;
+  margin-top: 2.5rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.14em;
+  transition: background .2s, color .2s;
 }
 .button:hover { background: var(--text); color: var(--bg); }
+
+.rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+.rooms img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 
 /* Galerie */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2.5rem 1.8rem;
 }
 .gallery figure { cursor: pointer; }
 .gallery img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: #f2f2f2;
-  transition: opacity 0.2s;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: var(--paper);
+  padding: 9%;
+  transition: transform .4s ease, box-shadow .4s ease;
 }
-.gallery img:hover { opacity: 0.85; }
-.gallery figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; }
+.gallery figure:hover img { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(30,28,25,.08); }
+.gallery figcaption { font-size: 0.8rem; letter-spacing: 0.1em; color: var(--muted); margin-top: 0.7rem; }
 
 /* Vollbildansicht */
 .lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.92);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  z-index: 100;
-  padding: 2rem;
+  position: fixed; inset: 0;
+  background: rgba(24, 22, 20, 0.96);
+  display: none; align-items: center; justify-content: center; flex-direction: column;
+  z-index: 100; padding: 2rem;
 }
 .lightbox.open { display: flex; }
-.lightbox img { max-height: 82vh; max-width: 90vw; object-fit: contain; }
-.lightbox .caption { color: #ddd; margin-top: 1rem; text-align: center; }
+.lightbox img { max-height: 82vh; max-width: 88vw; object-fit: contain; }
+.lightbox .caption { color: #cfc8bd; margin-top: 1.2rem; font-size: 0.85rem; letter-spacing: 0.12em; text-align: center; }
 .lightbox button {
-  position: absolute;
-  background: none;
-  border: none;
-  color: #fff;
-  font-size: 2.2rem;
-  cursor: pointer;
-  padding: 0.5rem 1rem;
+  position: absolute; background: none; border: none; color: #f7f4ee;
+  font-size: 2rem; cursor: pointer; padding: 0.5rem 1rem; opacity: .75;
 }
+.lightbox button:hover { opacity: 1; }
 .lightbox .close { top: 1rem; right: 1rem; }
 .lightbox .prev { left: 1rem; top: 50%; transform: translateY(-50%); }
 .lightbox .next { right: 1rem; top: 50%; transform: translateY(-50%); }
 
+/* Über mich */
+.about { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 4rem; align-items: start; }
+.about-img { width: 100%; aspect-ratio: 1; object-fit: cover; position: sticky; top: 2rem; }
+.about h2 { margin-top: 2.8rem; }
+.jp-inline { font-family: var(--kanji); color: var(--accent); letter-spacing: 0.08em; }
+.signoff { margin-top: 2.5rem; display: flex; align-items: center; gap: 1rem; color: var(--muted); font-family: var(--serif); letter-spacing: 0.06em; }
+
 /* Kontakt */
 .contact-list { list-style: none; }
-.contact-list li { margin-bottom: 0.5rem; }
+.contact-list li { margin-bottom: 0.6rem; }
 
 /* Fußzeile */
-.site-footer {
-  border-top: 1px solid var(--line);
-  font-size: 0.9rem;
-  color: var(--muted);
-}
+.site-footer { border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); letter-spacing: 0.08em; }
 .site-footer .inner {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
+  max-width: var(--max); margin: 0 auto; padding: 1.8rem 1.5rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
 }
-.site-footer a { text-decoration: none; margin-left: 1rem; }
+.site-footer .brand { display: flex; align-items: center; gap: 0.7rem; }
+.site-footer .hanko { width: 1.6rem; height: 1.6rem; font-size: 0.58rem; padding: 0.12rem; }
+.site-footer a { text-decoration: none; margin-left: 1.4rem; }
 .site-footer a:hover { color: var(--text); }
 
-@media (max-width: 600px) {
-  .nav { gap: 1rem; }
-  main { padding: 2rem 1.25rem; }
-  h1 { font-size: 1.6rem; }
+@media (max-width: 760px) {
+  .nav { gap: 1.2rem; }
+  main { padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.7rem; }
+  .hero { grid-template-columns: 1fr; }
+  .vertical { display: none; }
+  .meaning { grid-template-columns: 1fr; padding: 1.8rem; gap: 1.2rem; }
+  .about { grid-template-columns: 1fr; gap: 2rem; }
+  .about-img { position: static; }
+  .section { margin-top: 4rem; }
 }
-
-/* Startseite */
-.hero-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 1.5rem; }
-.rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
-.rooms img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.gallery img { object-fit: cover; }
-
-/* Über mich */
-.about { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: 3rem; align-items: start; }
-.about-img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-@media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 1.5rem; } }
-.gallery img { aspect-ratio: 4 / 5; object-fit: contain; background: #f4f4f2; padding: 6%; }

@@ -2,7 +2,7 @@
 //  HIER TRÄGST DU DEINE BILDER EIN
 //  datei = Dateiname im Ordner bilder/ (kleine Vorschau liegt in bilder/klein/)
 //  titel = Bildunterschrift – einfach "Ohne Titel" durch deinen Titel ersetzen
-//  Reihenfolge hier = Reihenfolge in der Galerie, die ersten 6 auf der Startseite.
+//  Reihenfolge hier = Reihenfolge in der Galerie, die ersten 8 auf der Startseite.
 // ============================================================
 
 const BILDER = [

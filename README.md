@@ -18,3 +18,8 @@ Die Platzhalter `bilder/platzhalter-*.svg` können gelöscht werden, sobald eige
 - `css/style.css` – Gestaltung
 - `js/bilder.js` – Bilderliste
 - `js/galerie.js` – Galerie-Logik
+
+## Gestaltung
+- Schriften lokal in `fonts/` (Shippori Mincho, Zen Kaku Gothic New, Kanji-Teilmenge aus Noto Serif JP) – keine Verbindung zu Google Fonts.
+- Neue Kanji müssen in `fonts/kanji-subset.woff2` ergänzt werden (pyftsubset).
+- Stempel-Logo 地下画廊 = „Chika Garō“, Galerie im Keller.
