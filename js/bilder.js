@@ -8,12 +8,12 @@
 
 const BILDER = [
   { nr:  1, datei: "werk-01.jpg", titel: "8 Minuten" },
-  { nr:  2, datei: "werk-02.jpg", titel: "Wand" },
-  { nr:  3, datei: "werk-03.jpg", titel: "Backbone" },
+  { nr:  2, datei: "werk-02.jpg", titel: "Band" },
+  { nr:  3, datei: "werk-03.jpg", titel: "Nachmittag" },
   { nr:  4, datei: "werk-04.jpg", titel: "Ohne Titel" },
   { nr:  5, datei: "werk-05.jpg", titel: "In den Sternen" },
   { nr:  6, datei: "werk-06.jpg", titel: "Ohne Titel" },
-  { nr:  7, datei: "werk-07.jpg", titel: "Ohne Titel" },
+  { nr:  7, datei: "werk-07.jpg", titel: "Die ersten Strahlen" },
   { nr:  8, datei: "werk-08.jpg", titel: "Sunshine" },
   { nr:  9, datei: "werk-09.jpg", titel: "Ohne Titel" },
   { nr: 10, datei: "werk-10.jpg", titel: "Zukunft" },
