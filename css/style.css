@@ -149,24 +149,81 @@ p { margin-bottom: 1.1rem; max-width: 62ch; }
 .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
 .rooms img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 
-/* Galerie: alle Werke groß untereinander */
-.gallery { display: flex; flex-direction: column; align-items: center; gap: 6rem; margin-top: 1rem; }
-.work { width: 100%; display: flex; flex-direction: column; align-items: center; }
-.work img {
-  max-width: min(100%, 900px);
-  max-height: 85vh;
-  width: auto; height: auto;
-  box-shadow: 0 18px 40px rgba(30, 28, 25, 0.12), 0 2px 6px rgba(30, 28, 25, 0.06);
+/* Galerie: jedes Werk links im Raum, rechts im Detail */
+.gallery { display: flex; flex-direction: column; gap: 6.5rem; margin-top: 1rem; }
+.work-pair {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1.5rem;
+  align-items: stretch;
 }
+.work-room img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.work-detail {
+  border: 0; padding: 0; cursor: zoom-in;
+  background: var(--paper);
+  position: relative;
+}
+.work-detail .frame {
+  position: absolute; inset: 8%;
+  display: flex; align-items: center; justify-content: center;
+}
+.work-detail img {
+  max-width: 100%; max-height: 100%;
+  box-shadow: 0 10px 24px rgba(30, 28, 25, 0.14);
+  transition: transform .5s ease;
+}
+.work-detail:hover img { transform: scale(1.03); }
 .work figcaption {
-  margin-top: 1.6rem;
+  margin-top: 1.3rem;
+  display: flex; align-items: baseline; gap: 1rem;
   font-family: var(--serif);
-  font-size: 1.05rem;
   letter-spacing: 0.12em;
-  color: var(--text);
-  display: flex; align-items: center; gap: 0.9rem;
 }
-.work figcaption::before { content: ""; width: 1.6rem; height: 1px; background: var(--accent); }
+.work .nr { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.2em; }
+.work .nr::after { content: ""; display: inline-block; width: 1.6rem; height: 1px; background: var(--accent); margin-left: 1rem; vertical-align: middle; }
+.work .title { font-size: 1.1rem; }
+
+/* Vollansicht */
+.lightbox {
+  position: fixed; inset: 0;
+  background: #181614;
+  display: none; align-items: center; justify-content: center; flex-direction: column;
+  z-index: 100; padding: 2rem;
+}
+.lightbox.open { display: flex; animation: fade .3s ease; }
+.lightbox img { max-height: 84vh; max-width: 88vw; object-fit: contain; }
+.lightbox .caption { color: #cfc8bd; margin-top: 1.2rem; font-family: var(--serif); letter-spacing: 0.14em; }
+.lightbox button { position: absolute; background: none; border: none; color: #f7f4ee; font-size: 2rem; cursor: pointer; padding: 0.5rem 1rem; opacity: .75; }
+.lightbox button:hover { opacity: 1; }
+.lightbox .close { top: 1rem; right: 1rem; }
+.lightbox .prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.lightbox .next { right: 1rem; top: 50%; transform: translateY(-50%); }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Sanftes Einblenden */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Kellertreppe am linken Rand */
+.treppe { position: fixed; left: 18px; top: 20px; z-index: 5; pointer-events: none; }
+.treppe svg { display: block; overflow: visible; }
+.treppe .ghost { fill: none; stroke: var(--line); stroke-width: 1; opacity: .45; }
+.treppe .steps { fill: none; stroke: var(--text); stroke-width: 1.3; stroke-linecap: square; transition: stroke-dashoffset .12s linear; }
+.treppe .dot { fill: var(--accent); }
+
+/* Je tiefer man scrollt, desto mehr Keller: Hintergrund wird minimal dunkler */
+body { background: color-mix(in srgb, var(--bg), #d9d0c2 calc(var(--tiefe, 0) * 55%)); }
+
+@media (max-width: 1320px) { .treppe { left: 8px; } }
+@media (max-width: 1260px) { main, .site-header .inner, .site-footer .inner { padding-left: 4.5rem; } }
+@media (max-width: 760px) {
+  .work-pair { grid-template-columns: 1fr; }
+  .work-detail { aspect-ratio: 1; }
+  .gallery { gap: 4.5rem; }
+  .treppe { left: 4px; transform: scale(.6); transform-origin: top left; opacity: .8; }
+  main, .site-header .inner, .site-footer .inner { padding-left: 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
 /* Über mich */
 .about { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 4rem; align-items: start; }
@@ -200,6 +257,9 @@ p { margin-bottom: 1.1rem; max-width: 62ch; }
   .about { grid-template-columns: 1fr; gap: 2rem; }
   .about-img { position: static; }
   .section { margin-top: 4rem; }
-  .gallery { gap: 4rem; }
-  .work img { max-height: none; width: 100%; }
+}
+
+/* Platz für die Treppe auf schmalen Bildschirmen */
+@media (max-width: 760px) {
+  main, .site-header .inner, .site-footer .inner { padding-left: 2.8rem; }
 }

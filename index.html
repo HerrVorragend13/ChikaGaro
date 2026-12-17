@@ -19,22 +19,17 @@
 
   <main>
     <section class="hero">
-      <img src="bilder/raum/raum-1.jpg" alt="Gemälde einer Frau mit Sonnenbrille vor grünem Hintergrund, an eine Betonwand gelehnt" class="hero-img">
+      <img src="bilder/raum/hero.jpg" alt="Gemälde einer Frau mit Sonnenbrille vor grünem Hintergrund, an eine Betonwand gelehnt" class="hero-img">
       <div class="vertical" aria-hidden="true">地下画廊<small>CHIKA GARŌ</small></div>
     </section>
 
-    <section class="intro">
+    <section class="intro reveal">
       <h1>Willkommen in meiner Kellergalerie.</h1>
       <p class="lead">Acrylmalerei aus Leidenschaft – Menschen, Momente und Stimmungen, die mich bewegen.</p>
     </section>
 
     <section class="section">
-      <div class="label" id="werke"><span class="jp">作品</span><h2>Werke</h2></div>
-      <div class="gallery" data-gallery></div>
-    </section>
-
-    <section class="section">
-      <div class="meaning">
+      <div class="meaning reveal">
         <div class="word"><span class="jp">地下画廊</span><span>CHIKA · GARŌ</span></div>
         <div>
           <h2>Was bedeutet ChikaGaro?</h2>
@@ -45,12 +40,10 @@
     </section>
 
     <section class="section">
-      <div class="label"><span class="jp">空間</span><h2>Im Raum</h2></div>
-      <div class="rooms">
-        <img src="bilder/raum/raum-2.jpg" alt="Gemälde mit Goldfischen in einem Raum mit Betonwand" loading="lazy">
-        <img src="bilder/raum/raum-3.jpg" alt="Gemälde eines tanzenden Mannes in einem Raum mit Betonwand" loading="lazy">
-      </div>
+      <div class="label" id="werke"><span class="jp">作品</span><h2>Werke</h2></div>
+      <div class="gallery" data-gallery></div>
     </section>
+
   </main>
 
   <footer class="site-footer">
@@ -62,5 +55,6 @@
   <script>document.getElementById("jahr").textContent = new Date().getFullYear();</script>
   <script src="js/bilder.js"></script>
   <script src="js/galerie.js"></script>
+  <script src="js/treppe.js"></script>
 </body>
 </html>
